@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Subscription Control</title>
+<meta name="description" content="Venus Data Systems - hosting and subscription control">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1b2430;--mu:#66707d;--bd:#e2e5ea;--pr:#0f766e;--gn:#2f855a;--am:#b7791f;--rd:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--card:#1b2129;--tx:#e8ecf1;--mu:#93a0af;--bd:#2c3540;--pr:#2dd4bf;--gn:#68d391;--am:#f0b429;--rd:#f28b82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;margin:0 0 14px}h2{font-size:16px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 10px}
+textarea{min-height:64px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--pr);color:#fff}
+.btn.g{background:none;color:var(--pr);border:1px solid var(--bd)}.btn.d{background:var(--rd);color:#fff}
+@media(prefers-color-scheme:dark){.btn{color:#062b27}.btn.d{color:#fff}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.big{font-size:34px;font-weight:800;line-height:1.1}
+.st{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px}
+.ok{background:#2f855a22;color:var(--gn)}.warn{background:#b7791f22;color:var(--am)}.bad{background:#c0392b22;color:var(--rd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kv small{display:block;color:var(--mu)}.kv b{font-size:17px}
+.mu{color:var(--mu)}.err{color:var(--rd);min-height:1.4em;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:7px 4px;border-top:1px solid var(--bd);vertical-align:top}
+td:first-child{white-space:nowrap;color:var(--mu);width:1%}
+.alert{border-left:5px solid var(--am);padding:10px 12px;border-radius:0 8px 8px 0;background:#b7791f18;margin-bottom:14px;font-weight:600}
+.alert.bad{border-color:var(--rd);background:#c0392b18}
+</style></head><body><main>
+<h1>🔐 Subscription control</h1>
+<p class="mu" style="margin:-8px 0 14px">Venus Data Systems · hosting provider</p>
+<div id="view"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tok=null;try{tok=sessionStorage.getItem('super_tok')}catch(e){}
+async function api(path,data){
+ const r=await fetch('/api/super/'+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:data?JSON.stringify(data):undefined});
+ let d={};try{d=await r.json()}catch(e){d={error:'The server did not answer properly (code '+r.status+').'}}
+ if(r.status==401||r.status==403){if(path!='login'){tok=null;try{sessionStorage.removeItem('super_tok')}catch(e){}loginView(d.error)}throw new Error(d.error||'Not signed in')}
+ if(!r.ok)throw new Error(d.error||'Failed');return d}
+function loginView(msg){
+ $('#view').innerHTML=`<div class="card"><h2>Super admin</h2><label>Password</label><input id="pw" type="password" autocomplete="current-password" autofocus>
+ <div class="row"><button class="btn" id="go">Sign in</button></div><p class="err" id="lerr">${esc(msg||'')}</p></div>`;
+ const go=async()=>{try{const d=await api('login',{password:$('#pw').value});tok=d.token;try{sessionStorage.setItem('super_tok',tok)}catch(e){}load()}catch(e){$('#lerr').textContent=e.message}};
+ $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()}}
+async function load(){try{show(await api('status'))}catch(e){}}
+function show(s){
+ const cls=!s.active?'bad':s.daysLeft<=5?'warn':'ok',label=s.locked?'Locked by you':!s.active?'Expired - system locked':s.daysLeft<=5?'Expiring soon':'Active';
+ $('#view').innerHTML=`
+ ${!s.active?`<div class="alert bad">The system is locked. Staff see "Subscription expired" and cannot log in or save anything until you renew it.</div>`:s.daysLeft<=5?`<div class="alert">Only ${s.daysLeft} day${s.daysLeft==1?'':'s'} left. Staff are not warned - collect payment and renew before ${esc(s.paidUntil)}.</div>`:''}
+ <div class="card"><div class="row" style="justify-content:space-between;margin:0"><h2 style="margin:0">${esc(s.business||'Business')}</h2><span class="st ${cls}">${label}</span></div>
+  <div class="grid" style="margin-top:14px">
+   <div class="kv"><small>Days left</small><span class="big">${s.daysLeft}</span></div>
+   <div class="kv"><small>Paid until (last day)</small><b>${esc(s.paidUntil)}</b></div>
+   <div class="kv"><small>First started</small><b>${esc(s.start)}</b></div>
+   <div class="kv"><small>Today</small><b>${esc(s.today)}</b></div></div>
+  <p class="mu" style="margin:12px 0 0;font-size:13px">In use: ${s.counts.customers} clients · ${s.counts.loans} loans · ${s.counts.savings} savings entries · ${s.counts.staff} staff logins</p></div>
+ <div class="card"><h2>Renew after payment</h2><p class="mu" style="margin:0">Renewing an expired system starts from today. Renewing early adds the days after the current end date. Unlocks immediately.</p>
+  <div class="row">${[30,90,180,365].map(d=>`<button class="btn" onclick="extend(${d})">+ ${d} days</button>`).join('')}</div>
+  <label>Or a number of days</label><div class="row" style="margin:0"><input id="xd" type="number" min="1" max="3660" style="max-width:120px"><input id="xn" placeholder="Note, e.g. paid UGX 150,000 by MoMo" style="flex:1;min-width:180px"><button class="btn g" onclick="extend(+$('#xd').value)">Renew</button></div></div>
+ <div class="card"><h2>Message on the lock screen</h2><p class="mu" style="margin:0">Shown to staff only when the system is locked, under "Contact Venus Data Systems now to renew." Put your phone and WhatsApp number here.</p>
+  <textarea id="ct" placeholder="e.g. Call 07XX XXX XXX or WhatsApp 07XX XXX XXX">${esc(s.contact)}</textarea><div class="row"><button class="btn g" onclick="save({op:'contact',contact:$('#ct').value})">Save message</button></div></div>
+ <div class="card"><h2>Lock screen terms</h2><p class="mu" style="margin:0">Staff see a countdown to the deletion date. Nothing is deleted automatically - make sure your service agreement states this rule.</p>
+  <div class="grid"><div><label>Records kept after the lock (days)</label><input id="rd" type="number" min="1" max="365" value="${s.retainDays}"></div>
+  <div><label>Renewal price shown (optional)</label><input id="pr" placeholder="e.g. UGX 147,500" value="${esc(s.price||'')}"></div></div>
+  <p class="mu" style="font-size:13px;margin:8px 0 0">Tip: an exact figure such as UGX 147,500 reads as a calculated price; round (150,000) or "99" (149,999) prices read as negotiable or a sales trick.</p>
+  <div class="row"><button class="btn g" onclick="save({op:'terms',retainDays:+$('#rd').value,price:$('#pr').value})">Save terms</button></div></div>
+ <div class="card"><h2>Dates</h2><div class="grid"><div><label>First started</label><input id="ds" type="date" value="${esc(s.start)}"></div><div><label>Paid until (last day)</label><input id="dp" type="date" value="${esc(s.paidUntil)}"></div></div>
+  <div class="row"><button class="btn g" onclick="save({op:'dates',start:$('#ds').value,paidUntil:$('#dp').value})">Save dates</button></div></div>
+ <div class="card"><h2>Lock now</h2><p class="mu" style="margin:0">Locks the system immediately and logs every staff member out, even if days are left.</p>
+  <div class="row">${s.locked?`<button class="btn" onclick="save({op:'unlock'})">Unlock</button>`:`<button class="btn d" onclick="if(confirm('Lock the system now? Every staff member will be logged out.'))save({op:'lock'})">Lock system now</button>`}</div></div>
+ <div class="card"><h2>History</h2><table>${(s.history||[]).map(h=>`<tr><td>${esc(new Date(h.at).toLocaleString())}</td><td>${esc(h.what)}</td></tr>`).join('')||'<tr><td colspan="2" class="mu">Nothing yet.</td></tr>'}</table></div>
+ <div class="row"><button class="btn g" onclick="out()">Sign out</button></div><p class="err" id="err"></p>`}
+async function save(d){try{show(await api('update',d))}catch(e){const el=$('#err');if(el)el.textContent=e.message;alert(e.message)}}
+function extend(days){if(!(days>0))return alert('Enter the number of days');save({op:'extend',days,note:($('#xn')||{}).value||''})}
+function out(){tok=null;try{sessionStorage.removeItem('super_tok')}catch(e){}loginView()}
+if(tok)load();else loginView();
+</script></body></html>

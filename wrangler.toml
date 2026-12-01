@@ -1,6 +1,12 @@
-name = "venus-loans-saving"
-compatibility_date = "2026-11-01"
-pages_build_output_dir = "."
+name = "loans-saving"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+# Keep variables/secrets set in the Cloudflare dashboard (e.g. SUPER_ADMIN_PASSWORD) when deploying.
+keep_vars = true
+
+[assets]
+directory = "public"
+binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"

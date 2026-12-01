@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Training Manual</title>
+<meta name="description" content="Staff training manual for the Loans & Savings System">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+:root{--g:#2b6e3f;--g2:#3b7f4c;--gl:#eef4ee;--r:#c62828;--rl:#fdeaea;--y:#ffc72c;--yl:#fff4d6;--tx:#1b1b1b;--mu:#555;--bd:#dfe6df}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;border-bottom:4px solid var(--y);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.top b{font-size:14px;letter-spacing:.3px}
+.top button{background:#fff;color:var(--g);border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:0 16px 40px}
+.cover{background:var(--g);color:#fff;margin:0 -16px;padding:40px 32px 28px;border-bottom:14px solid var(--r);box-shadow:0 6px 0 var(--y)}
+.cover h1{font-size:40px;margin:0;letter-spacing:1px}.cover .sub{font-weight:700;margin:6px 0 18px}.cover p{margin:0}
+.title{margin:36px 0 8px}.title h2{color:var(--g);font-size:32px;margin:0 0 4px;border:0}.title p{margin:2px 0;color:var(--mu)}
+h2{color:var(--g);font-size:26px;margin:40px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--r)}
+h3{color:var(--g);font-size:18px;margin:22px 0 6px}
+.lead{color:var(--mu);font-size:13px;margin:-4px 0 12px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px}
+th{background:var(--g2);color:#fff;text-align:left;padding:7px 9px;vertical-align:top}
+td{border:1px solid var(--bd);padding:7px 9px;vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--gl)}
+table.dd th:last-child{background:var(--r)}table.dd td:first-child{background:var(--gl)}table.dd td:last-child{background:var(--rl)}
+ol,ul{padding-left:22px;margin:6px 0 10px}li{margin:3px 0}
+ol li::marker{color:var(--g);font-weight:700}ul li::marker{color:var(--g)}
+.box{border-left:5px solid var(--g);background:var(--gl);padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.box.warn{border-color:var(--r);background:var(--rl)}.box.tip{border-color:var(--y);background:var(--yl)}
+.box b:first-child{display:block}
+.toc td:first-child{width:48px}.toc a{color:inherit;text-decoration:none}.toc a:hover{text-decoration:underline}
+code{background:var(--gl);padding:1px 5px;border-radius:4px;font-size:13px}
+.new{display:inline-block;background:var(--y);color:#111;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;vertical-align:middle;margin-left:6px}
+footer{margin-top:40px;border-top:2px solid var(--g);padding-top:8px;color:var(--mu);font-size:12px}
+@media (max-width:600px){.cover h1{font-size:30px}h2{font-size:22px}table{font-size:13px}th,td{padding:6px}}
+@media print{
+ @page{size:A4;margin:14mm}
+ .top{display:none}main{max-width:none;padding:0}
+ .cover{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ th,.box,tbody tr:nth-child(even) td,table.dd td{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ h2{break-before:page}h2.keep{break-before:auto}
+ tr,.box{break-inside:avoid}
+}
+.embed .top{display:none}.embed main{max-width:none}
+</style></head><body>
+<script>if(/[?&]embed=1/.test(location.search)||window.self!==window.top)document.body.classList.add('embed')
+// Inside the app the manual is not scrolled on its own, so Contents links scroll the app page instead.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!document.body.classList.contains('embed'))return;
+ const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+ try{const f=parent.document.getElementById('manf'),top=f.getBoundingClientRect().top+parent.scrollY+t.getBoundingClientRect().top+scrollY-130;parent.scrollTo({top,behavior:'smooth'})}catch(x){t.scrollIntoView()}})</script>
+<div class="top"><b>LOANS &amp; SAVINGS · Staff Training Manual</b><button onclick="window.print()">🖨 Print / Save as PDF</button></div>
+<main>
+<section class="cover">
+ <h1>LOANS &amp; SAVINGS</h1>
+ <div class="sub">STAFF TRAINING MANUAL</div>
+ 
+</section>
+<div class="title">
+ <h2>Staff Training Manual</h2>
+ <p style="font-size:18px;color:var(--tx)">Loans &amp; Savings System</p>
+ <p>For new Tellers, Daily Collectors and Supervisors</p>
+ <p>Roles, step-by-step procedures, and Do's and Don'ts</p>
+ <p style="margin-top:10px;font-size:13px">Keep this manual safe. Your PIN is private - never share it.</p>
+</div>
+
+<h2 class="keep">Contents</h2>
+<table class="toc"><thead><tr><th>#</th><th>Section</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="#s1">Welcome - how the system works</a></td></tr>
+<tr><td>2</td><td><a href="#s2">Roles at a glance - who can do what</a></td></tr>
+<tr><td>3</td><td><a href="#s3">Rules for everyone</a></td></tr>
+<tr><td>4</td><td><a href="#s4">Teller - savings counter</a></td></tr>
+<tr><td>5</td><td><a href="#s5">Daily Collector - field work</a></td></tr>
+<tr><td>6</td><td><a href="#s6">Supervisor - loans, clients and reports</a></td></tr>
+<tr><td>7</td><td><a href="#s7">Step by step: creating a loan and its repayment schedule</a></td></tr>
+<tr><td>8</td><td><a href="#s8">Numbers, receipts, vouchers and reprinting</a></td></tr>
+<tr><td>9</td><td><a href="#s9">End-of-day checklists</a></td></tr>
+<tr><td>10</td><td><a href="#s10">Common messages and what to do</a></td></tr>
+<tr><td>11</td><td><a href="#s11">Income, interest and penalties - how they are treated</a></td></tr>
+<tr><td>12</td><td><a href="#s12">Activity log and notes for management</a></td></tr>
+</tbody></table>
+<div class="box"><b>How to use this manual</b>Read sections 1 to 3 first - they apply to everyone. Then read the section for your own role. Keep the end-of-day checklist (section 9) near your desk.</div>
+
+<h2 id="s1">1. Welcome - how the system works</h2>
+<p>The Loans &amp; Savings System keeps all client records, loans, repayments and savings in one place. Everything you record is saved on the company server straight away and can be seen by management. Several staff can work at the same time from their own phones or computers.</p>
+<p>Every action you take is recorded with <b>your name, the date and the time</b>. This protects you as well as the company: if a receipt is questioned, the record shows exactly who handled it.</p>
+<h3>Logging in and out</h3>
+<ol>
+ <li>Open the system in your browser and type your <b>name</b> and your <b>PIN</b>. Each person has their own name and PIN, created by the admin.</li>
+ <li>You will only see the screens for your role (see section 2).</li>
+ <li>When you finish or leave your desk, <b>log out</b>. Never leave the system open for someone else to use under your name.</li>
+</ol>
+<h3>Automatic logout and PIN lock <span class="new">NEW</span></h3>
+<ul>
+ <li>If nobody touches the system for <b>4 minutes</b>, it logs you out by itself. A yellow bar appears 15 seconds before - <b>tap anywhere</b> or press <b>Stay signed in</b> to continue. (The admin can change the 4 minutes in Settings.)</li>
+ <li><b>Closing the browser or the app logs you out.</b> Opening the system in a new tab also asks you to log in again.</li>
+ <li>After <b>5 wrong PINs</b> your name is locked for <b>2 minutes</b>. If it happens again the wait doubles (4, 8, 16 minutes …). The login screen tells you how many tries are left and how long to wait. If you forgot your PIN, stop guessing and ask the admin.</li>
+ <li>A form you were filling in when you were logged out is <b>not saved</b> - log in again and enter it again.</li>
+</ul>
+<h3>Shortcuts</h3>
+<ul>
+ <li>The <b>menu bar at the top stays visible</b> while you scroll, so you can switch screens at any time.</li>
+ <li><b>Right-click a client</b> (or <b>long-press</b> on a phone) in Customers, Savings or the savings list to open a menu of actions: <b>Deposit, Withdraw, New loan, Loan form fee, Record payment</b> for each open loan, print or export the <b>savings or loan statement</b> (print opens the print window - choose <i>Save as PDF</i> for a PDF), documents, receipts and more. The menu only shows what your role is allowed to do.</li>
+ <li>This manual is always available inside the system after you log in: press <b>📘 Manual</b> in the top bar (next to Logout) or in the menu.</li>
+</ul>
+<h3>Saving and the internet connection</h3>
+<ul>
+ <li>Every time you press <b>Save, Record or Create</b>, the entry goes to the server immediately. Closing the browser afterwards loses nothing.</li>
+ <li><b>A form you are still filling in is NOT saved.</b> If the browser closes halfway, you must start that entry again.</li>
+ <li><b>Wait for the confirmation window</b> (for example "Payment recorded") before you move to the next client. If you see "Server error", the entry was not saved - check your internet and record it again.</li>
+ <li>The badge at the top shows whether you are online (🟢 Online).</li>
+</ul>
+<div class="box warn"><b>Important</b>You cannot go back and quietly change a day's savings entries. Dates on savings entries are fixed to today and cannot be edited. Always check the amount before you press Record.</div>
+<h3>Installing the app on a phone or computer</h3>
+<ul>
+ <li><b>Android (Chrome):</b> browser menu ⋮ → <b>Install app</b> or <b>Add to Home screen</b>.</li>
+ <li><b>iPhone / iPad (Safari):</b> Share → <b>Add to Home Screen</b>.</li>
+ <li><b>Computer (Chrome or Edge):</b> click the install icon at the right end of the address bar.</li>
+</ul>
+
+<h2 id="s2">2. Roles at a glance</h2>
+<p class="lead">What each role can see and do. If a screen is missing from your menu, your role is not allowed to use it.</p>
+<table><thead><tr><th>Role</th><th>Screens (menu)</th><th>Main job</th><th>Cannot do</th></tr></thead><tbody>
+<tr><td><b>Daily Collector</b></td><td>Collect Payment, Savings, My Collections</td><td>Goes to clients, records loan payments and savings deposits, gives receipts.</td><td>Create or edit clients and loans. See other collectors' work. Withdraw savings. Delete anything.</td></tr>
+<tr><td><b>Teller</b></td><td>Savings, Savings Statement, My Till</td><td>Savings counter: deposits and withdrawals, savings statements, own daily till.</td><td>Anything to do with loans. Register clients. Delete anything.</td></tr>
+<tr><td><b>Supervisor</b></td><td>Dashboard, Customers, Loans, Statement, Good Clients, Credit Scores, Daily Collections, Savings, Expenses, Reminders, Calculator, Schedule</td><td>Registers clients and scans documents, opens savings accounts, creates loans, records and corrects payments, checks collectors' cash, sends reminders, records expenses.</td><td>See company totals (disbursed, collected, outstanding, savings held, net worth, income), <b>waive penalties, write off bad loans</b>, Settings, Capital and investor figures, Staff accounts, deleting records.</td></tr>
+<tr><td><b>Admin</b></td><td>Everything</td><td>Owns the system: staff accounts, settings and fee rates, capital, company income report, <b>waiving penalties, writing off bad loans</b>, backups, deleting records.</td><td>Only the owner admin can manage other admins and the owner login.</td></tr>
+</tbody></table>
+<p>Only the <b>Admin</b> can delete records (customers, loans, payments, savings entries, expenses, loan form fee records). If you made a mistake, do not try to hide it - tell your supervisor or admin immediately so it can be corrected properly. These limits are enforced by the server, not just hidden on the screen.</p>
+
+<h2 id="s3">3. Rules for everyone</h2>
+<table class="dd"><thead><tr><th>DO</th><th>DON'T</th></tr></thead><tbody>
+<tr><td>Log in with <b>your own</b> name and PIN, every time.</td><td>Never share your PIN or log in for someone else.</td></tr>
+<tr><td>Keep your PIN secret. Change it with the admin if you think someone knows it.</td><td>Never record a payment you did not actually receive, or hold cash and record it later.</td></tr>
+<tr><td>Check the <b>client's name, photo and amount</b> before pressing Record.</td><td>Never accept or pay money without recording it in the system.</td></tr>
+<tr><td>Wait for the confirmation window before starting the next entry.</td><td>Never reuse a receipt number or write a receipt for a different amount.</td></tr>
+<tr><td>Give the client a receipt for <b>every</b> payment or deposit - printed or from the receipt book.</td><td>Never ignore a "Server error" - the entry was not saved.</td></tr>
+<tr><td>Report mistakes at once to your supervisor or admin.</td><td>Never change the computer's date or time to alter records.</td></tr>
+<tr><td>Log out when you leave your desk or finish work.</td><td>Never take photos of the screen showing client data, or share client details on social media.</td></tr>
+<tr><td>Keep client documents, photos and phone numbers private.</td><td>Never give a client's savings to another person without checking their ID.</td></tr>
+</tbody></table>
+
+<h2 id="s4">4. Teller - savings counter</h2>
+<p class="lead">You work at the counter handling client savings. Your menu: Savings, Savings Statement, My Till.</p>
+<h3>Your responsibilities</h3>
+<ul><li>Receive savings deposits and pay out savings withdrawals.</li><li>Make sure every withdrawal goes to the <b>real account holder</b>.</li><li>Print or reprint receipts and vouchers.</li><li>Count your cash at the end of the day and compare it with <b>My Till</b>.</li></ul>
+<h3>Savings accounts</h3>
+<p>Every new client gets a savings account number as soon as they are registered, and pays a <b>UGX 20,000 savings book fee</b> that goes straight to company income - the client's savings balance starts at <b>zero</b>. The account number is <b>S</b>, the year the account was opened and four digits (for example <code>S20260001</code>). Older accounts may still look like <code>SAV-00001</code>; they keep their number. New clients are registered by a Supervisor or Admin - if a client is not on your list, send them to the supervisor.</p>
+<h3>How to record a deposit</h3>
+<ol>
+ <li>Open <b>Savings</b>. Search for the client by name, phone or account number.</li>
+ <li>Press <b>Deposit</b> beside the client.</li>
+ <li>Check the name and photo shown at the top, then type the <b>amount</b>. The date, the receipt number (starts with SR) and your name are filled in automatically.</li>
+ <li>Take the cash, count it in front of the client, then press <b>Record deposit</b>.</li>
+ <li>In the confirmation window choose the paper size and press <b>Print receipt</b>. Give the receipt to the client.</li>
+</ol>
+<h3>How to record a withdrawal</h3>
+<ol>
+ <li>Open <b>Savings</b>, find the client and press <b>Withdraw</b>.</li>
+ <li>A large photo of the account holder is shown. <b>Look at the person in front of you and ask for their ID.</b> Compare the photo and ID with the person.</li>
+ <li>If there is no photo on file, a warning appears - check the ID document very carefully and tell a supervisor.</li>
+ <li>Type the amount. The <b>minimum withdrawal is UGX 10,000</b>. The <b>withdrawal fee is UGX 1,000 for every 1,000,000 or part of it</b>: UGX 10,000 to 1,000,000 costs 1,000; 1,000,001 to 2,000,000 costs 2,000; and so on. It is taken from the client's savings on top of the amount. The screen shows the fee, the total deducted and what the client receives.</li>
+ <li>The amount <b>plus the fee</b> must not be more than the <b>available</b> savings. If the client has a loan, <b>20% of the loan stays held</b> in the savings until the loan is fully paid and cannot be withdrawn - the screen shows the held and available amounts. A client with exactly UGX 10,000 who wants all of it must first deposit more to cover the fee (UGX 1,000).</li>
+ <li>Tick the box <i>"I have checked that this person matches the photo / ID"</i> - you cannot record without it.</li>
+ <li>Press <b>Record withdrawal</b>, print the voucher (starts with WD) showing the amount paid, the withdrawal fee and the total deducted, have the client sign it, then pay out the cash <b>(the amount only - the fee stays with the company)</b>.</li>
+</ol>
+<div class="box tip"><b>Remember</b>Withdrawals are the highest-risk transaction. Never rush them, and never pay a withdrawal to someone else "on behalf" of the client unless management has given a written instruction.</div>
+<h3>Statements and reprints</h3>
+<ul><li><b>Savings Statement</b> shows every deposit and withdrawal for a client with a running balance. Use the printer button on a row to reprint that receipt or voucher.</li><li><b>My Till</b> lists all your transactions for the chosen date, with a Reprint button on each one.</li></ul>
+<h3>Do's and Don'ts for tellers</h3>
+<table class="dd"><thead><tr><th>DO</th><th>DON'T</th></tr></thead><tbody>
+<tr><td>Compare the person, photo and ID on every withdrawal.</td><td>Never pay a withdrawal without ticking the ID check honestly.</td></tr>
+<tr><td>Count cash in front of the client.</td><td>Never process a withdrawal for a client you cannot identify.</td></tr>
+<tr><td>Print and hand over a receipt or voucher every time.</td><td>Never keep cash aside and record it later.</td></tr>
+<tr><td>Check <b>My Till</b> against your cash before you close.</td><td>Never lend from the till or mix your own money with the till.</td></tr>
+<tr><td>Tell a supervisor if a client has no photo or ID on file.</td><td>Never share the till or your login with another teller.</td></tr>
+<tr><td>Record transactions <b>as they happen</b>, one at a time.</td><td>Never try to correct a wrong entry yourself - report it.</td></tr>
+</tbody></table>
+
+<h2 id="s5">5. Daily Collector - field work</h2>
+<p class="lead">You collect loan repayments and savings from clients in the field. Your menu: Collect Payment, Savings, My Collections.</p>
+<h3>Your responsibilities</h3>
+<ul><li>Visit clients, collect the amount due, and give a receipt on the spot.</li><li>Record every collection in the system the <b>same day</b> (immediately is best).</li><li>Hand in all cash to the supervisor at the end of the day and match it to <b>My Collections</b>.</li></ul>
+<h3>How to record a loan payment</h3>
+<ol>
+ <li>Open <b>Collect Payment</b>. Type part of the client's name, phone number, member number or loan number in the search box - the list narrows as you type.</li>
+ <li>Find the client's loan (it shows the loan number, balance, due date and status) and press <b>Record payment</b>.</li>
+ <li>Enter the <b>amount actually received</b>. (The box starts with the full balance - change it to what the client really paid.)</li>
+ <li>Type the <b>receipt number</b> from your receipt book. Each receipt number can be used only once; the system will refuse a repeated number.</li>
+ <li>Check that "Collected by" shows your name, then press <b>Record</b>.</li>
+ <li>When "Payment recorded" appears, print the receipt if you have a portable printer, or give the written receipt to the client.</li>
+</ol>
+<h3>How to record a savings deposit</h3>
+<ol>
+ <li>Open <b>Savings</b> and search for the client by name, phone or account number.</li>
+ <li>Press <b>Deposit</b>, type the amount received and press <b>Record deposit</b>.</li>
+ <li>The receipt number (starts with SR) is created automatically. Write it on the client's receipt or print it.</li>
+</ol>
+<p>Collectors can only take savings deposits. Withdrawals must be done by a teller at the counter. A client without a savings account must first see a supervisor.</p>
+<h3>My Collections</h3>
+<p>This screen lists everything <b>you</b> have collected - loan payments and savings - with today's count and total. At the end of the day the total must match the cash you hand in and the receipts you issued. Use the Reprint button if a client lost a receipt.</p>
+<h3>Do's and Don'ts for collectors</h3>
+<table class="dd"><thead><tr><th>DO</th><th>DON'T</th></tr></thead><tbody>
+<tr><td>Record each payment <b>immediately</b> after receiving the cash.</td><td>Never collect money and delay recording it for days.</td></tr>
+<tr><td>Make sure the amount on the receipt and in the system are the same.</td><td>Never record a payment for a client who did not pay.</td></tr>
+<tr><td>Use receipt numbers in order from your receipt book.</td><td>Never mix client cash with your own money or spend it.</td></tr>
+<tr><td>Search the client carefully - many clients may have similar names. Check the member or loan number.</td><td>Never skip or reuse a receipt number, or tear out receipts.</td></tr>
+<tr><td>Keep cash and the receipt book safe while in the field.</td><td>Never promise a client a discount or waived penalty - only management decides.</td></tr>
+<tr><td>Reconcile with <b>My Collections</b> before handing in cash.</td><td>Never lend your phone or login to anyone.</td></tr>
+</tbody></table>
+
+<h2 id="s6">6. Supervisor - loans, clients and reports</h2>
+<p class="lead">You manage the day-to-day running of loans and clients and check the collectors and tellers. You see everything except Settings, Capital, Staff and investor figures, and you cannot delete records.</p>
+<h3>Your screens</h3>
+<table><thead><tr><th>Screen</th><th>What you use it for</th></tr></thead><tbody>
+<tr><td><b>Dashboard</b></td><td>Number of active and overdue loans, portfolio status and the list of overdue loans to chase. Company money totals (disbursed, collected, outstanding, savings held, net worth, income) are hidden from supervisors.</td></tr>
+<tr><td><b>Customers</b></td><td>Register and edit clients (name, phones, address, ID number, passport photo). Each client gets a member number (for example <code>M20260001</code>). Press <b>Docs</b> to scan or upload a passport, ID or photocopy.</td></tr>
+<tr><td><b>Loans</b></td><td>Create loans, record the loan form fee, record payments, top up, edit, print the loan voucher and repayment schedule, re-schedule.</td></tr>
+<tr><td><b>Statement</b></td><td>Full history of a client's loans and payments. Can be printed.</td></tr>
+<tr><td><b>Daily Collections</b></td><td>Pick a date range and collector; compare the system's totals with the collector's receipt book and cash before accepting their money.</td></tr>
+<tr><td><b>Savings</b></td><td>All client savings balances; deposits, withdrawals and statements (same rules as the teller).</td></tr>
+<tr><td><b>Expenses</b></td><td>Record daily business expenses with category and description.</td></tr>
+<tr><td><b>Reminders</b></td><td>Clients with a balance due. One tap opens WhatsApp with the message ready - you must still press send.</td></tr>
+<tr><td><b>Credit Scores / Good Clients</b></td><td>Grades from A to E based on repayment history. Use them before approving a new loan.</td></tr>
+<tr><td><b>Calculator</b></td><td>Works out the interest, the payment per day/week/month and the schedule before you create a loan. It also shows the insurance and optional appraisal fee, the <b>net money paid to the client</b>, and the 20% savings the client must hold. Saves nothing until you choose "Create this as a new loan", which carries all the figures over.</td></tr>
+</tbody></table>
+<h3>Registering a client</h3>
+<ol>
+ <li>Open <b>Customers</b> and press to add a new customer. Fill in the name, phone numbers, address and ID number.</li>
+ <li><b>Collect the UGX 20,000 savings book fee</b> from the client (shown on the form). It is company income, not savings - the client's account balance starts at 0. After saving, the screen shows the new savings account number; print the <b>account opening receipt</b> for the client.</li>
+ <li>Take the <b>passport photo</b> with the camera. This photo is what tellers use to verify withdrawals.</li>
+ <li>Press <b>Docs</b> beside the client. Choose the type (Passport, National ID, Driving permit or Photocopy), then scan with the camera or choose a file from the scanner. Scan the front and back of an ID separately.</li>
+ <li>Check the photo and scans are clear and readable before leaving the client.</li>
+</ol>
+<h3>Approving and giving a loan</h3>
+<ul>
+ <li><b>No savings account means no loan.</b> The client must have a savings account with us (older clients without one are opened by right-click, <i>Open savings account</i>, with the UGX 20,000 savings book fee) and available savings of at least <b>20% of the loan</b> (UGX 200,000 for a UGX 1,000,000 loan). The system refuses the loan and shows how much more the client must deposit. This 20% is <b>held</b> and can only be withdrawn after the loan is fully paid.</li>
+ <li><b>5% loan insurance</b> and the <b>appraisal fee</b> (the loan officer's visit to value the collateral - optional, leave it empty if there was no visit) are deducted from the loan before the client is paid. Both are company income and are printed on the loan voucher.</li>
+ <li>The <b>UGX 10,000 loan form fee</b> is <b>not</b> taken from the loan. Collect it when the person first asks for a loan: press <b>+ Loan form fee</b> on the Loans tab (or right-click the client), choose the client, record it and print the receipt. It is company income. The loan form shows a green tick when the fee has been recorded.</li>
+ <li>Check the client's <b>Credit Score</b>, any <b>overdue</b> loans, and that their ID documents are on file.</li>
+ <li>Use the <b>Calculator</b> to show the client the interest and the payment per day, week or month.</li>
+ <li>Create the loan (see section 7), print the <b>loan voucher</b> for the client to sign, and print the <b>repayment schedule</b>.</li>
+ <li>Never give out money before the voucher is created.</li>
+</ul>
+<h3>Late penalty</h3>
+<p>When you create or edit a loan you choose the <b>Late penalty</b>: <b>No penalty</b>, or <b>Penalty on each missed installment</b> with a rate. The rate is charged <b>once</b> on the part of each installment not paid by its due date - for example 4% of a missed 10,000 installment is 400, and it stays 400 however many days pass. Choose No penalty if the client has agreed terms without one - the rate box disappears and the printed schedule says no late penalty applies.</p>
+<h3>Recording and correcting payments</h3>
+<ul>
+ <li>You can record a payment for any loan with <b>Record payment</b>. Always type the receipt number from the receipt book.</li>
+ <li>To see or correct payments, right-click (or long-press on a phone) the loan and choose <b>View / edit payments</b>. You can reprint receipts there. Only an admin can delete a payment.</li>
+ <li><b>Top up</b> closes the old loan and creates linked loans: the outstanding balance continues at the original rate, and any new money is a separate loan at the rate you choose. New money follows the same insurance and 20% savings rules as a new loan.</li>
+</ul>
+<h3>Re-scheduling a loan (new payment plan)</h3>
+<p>Use this when a client has paid part of a loan, or has paid late or badly, and agrees a new plan with you. The loan keeps its history and payments; only the remaining balance gets a new schedule.</p>
+<ol>
+ <li>Right-click the loan (or open its schedule) and choose <b>Re-schedule (new payment plan)</b>.</li>
+ <li>Check the paid amount, the remaining balance and any late penalty so far.</li>
+ <li>Choose the new <b>repayment type</b> (Daily, Weekly or Monthly), the <b>number of payments</b> and the <b>first payment date</b>.</li>
+ <li>Decide the late penalty so far: <b>add it to the new plan</b> (a supervisor cannot waive it; if it should be waived, ask the admin, who can choose <b>waive</b>). You can also add an optional <b>extra interest %</b> on the remaining balance.</li>
+ <li>Check the new plan line, then press <b>Re-schedule</b> and print the new schedule for the client to sign.</li>
+</ol>
+<ul>
+ <li>The loan's due date moves to the last payment of the new plan, so it is no longer overdue until that date passes.</li>
+ <li>The printed schedule shows a note that the loan was re-scheduled, the date and the balance.</li>
+ <li>Do not re-schedule just to hide a late client - management should agree each re-schedule.</li>
+</ul>
+<h3>Overdue and bad loans</h3>
+<ul>
+ <li>The system marks a loan <b>Overdue</b> as soon as an instalment is missed. Send a WhatsApp reminder from <b>Reminders</b>.</li>
+ <li><b>Warning colours</b> on every loan: <span style="color:#2f855a"><b>On time</b></span> (green) - nothing due soon; <span style="color:#b7791f"><b>Due in N d</b></span> (yellow) - an instalment is due within the next few days (not shown for daily loans); <span style="color:#c05621"><b>Due today</b></span> (orange) - collect today; <span style="color:#c0392b"><b>Overdue</b></span> (red) - an instalment is missed and penalty is building up; <b style="background:#7f1d1d;color:#fff;padding:0 4px;border-radius:4px">Seriously overdue</b> (dark red) - more than 30 days late, report to management. The admin can change the number of days under Settings.</li>
+ <li>The <b>bell</b> 🔔 at the top shows how many loans are due today or overdue. Tap it for the list, with buttons to record a payment or send a WhatsApp reminder.</li>
+ <li><b>Waiving a penalty and writing off a bad loan are reserved for the admin.</b> Supervisors who think a loan is unrecoverable, or that a penalty should be waived, must report it to the admin with the reason. The admin waives the late penalty (and can stop future penalties) from the loan's right-click menu, and records a bad loan with <b>Write off</b>; it can be reversed with <b>Reinstate loan</b>.</li>
+</ul>
+<h3>Daily reconciliation</h3>
+<ol>
+ <li>Open <b>Daily Collections</b> and select today's date and the collector.</li>
+ <li>Compare the <b>number of receipts</b> and the <b>total</b> with the collector's receipt book.</li>
+ <li>Count the cash. Net cash is collections minus expenses minus savings withdrawals paid out.</li>
+ <li>If anything does not match, find out why <b>before</b> accepting the cash and report it to the admin.</li>
+</ol>
+<h3>Do's and Don'ts for supervisors</h3>
+<table class="dd"><thead><tr><th>DO</th><th>DON'T</th></tr></thead><tbody>
+<tr><td>Verify the client's ID and scan the documents before a loan.</td><td>Never create a loan for a client who has not been registered and identified.</td></tr>
+<tr><td>Check credit score and existing balances before approving.</td><td>Never change the interest rate or term to favour a friend or relative.</td></tr>
+<tr><td>Explain the schedule and penalties clearly to the client.</td><td>Never edit or "fix" payments to hide a shortage.</td></tr>
+<tr><td>Reconcile every collector's cash <b>every day</b>.</td><td>Never try to write off a loan or waive a penalty yourself - report it to the admin.</td></tr>
+<tr><td>Record expenses the same day, with a clear description.</td><td>Never accept a collector's cash without reconciling.</td></tr>
+<tr><td>Report suspicious activity or repeated mistakes to the admin.</td><td>Never share client documents or contact lists outside the company.</td></tr>
+</tbody></table>
+
+<h2 id="s7">7. Step by step: creating a loan and its repayment schedule</h2>
+<p class="lead">For supervisors and admins.</p>
+<ol>
+ <li>Open <b>Loans</b> (or use the <b>Calculator</b> and press <b>Create this as a new loan</b> to carry the figures over).</li>
+ <li>In <b>Customer</b>, type part of the name, phone, member or account number in the search box, then tap the correct client.</li>
+ <li>Enter the <b>Principal</b> (the amount borrowed), the <b>interest rate % per month</b> and the <b>term in months</b>. Enter the <b>appraisal fee</b> only if the loan officer made a collateral valuation visit - it is optional. The screen immediately shows the loan insurance, the appraisal fee, the <b>net amount paid to the client</b>, and whether the client's savings cover 20% of the loan (green tick or red cross).</li>
+ <li>Choose the <b>Repayment type</b>: <b>Daily</b> (one payment every day), <b>Weekly</b> (4 per month) or <b>Monthly</b>. A line under the box shows the payment, e.g. "UGX 7,333 per day x 30 days = UGX 220,000".</li>
+ <li>Check the start date and the <b>Late penalty</b> choice (No penalty, Daily, Weekly or Monthly) and its rate, then press <b>Create loan</b>. The loan gets a loan number such as <code>L20260001</code>.</li>
+ <li>In the "Loan created" window press <b>Print loan voucher</b> and <b>Repayment schedule</b>. The voucher shows the loan amount, less loan insurance, less appraisal fee (if any), and the <b>NET PAID TO CLIENT</b>, with a note about the 20% held in savings. Pay the client the net amount only, and have the client sign the voucher.</li>
+</ol>
+<h3>Worked example</h3>
+<p>A client borrows <b>UGX 200,000</b> at <b>10% per month</b> for <b>1 month</b>, paying <b>daily</b>:</p>
+<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Savings the client must already have, held until the loan is paid (20%)</td><td>UGX 40,000</td></tr>
+<tr><td>Loan insurance (5%) - deducted</td><td>UGX 10,000</td></tr>
+<tr><td>Appraisal fee - deducted, optional (example UGX 5,000)</td><td>UGX 5,000</td></tr>
+<tr><td><b>Net paid to the client</b></td><td><b>UGX 185,000</b></td></tr>
+<tr><td>Loan form fee (UGX 10,000) - paid separately when the client applied</td><td>not deducted</td></tr>
+<tr><td>Interest (10% of 200,000, charged on the full loan)</td><td>UGX 20,000</td></tr>
+<tr><td>Total to repay</td><td>UGX 220,000</td></tr>
+<tr><td>Number of payments</td><td>30 days</td></tr>
+<tr><td>Daily payment</td><td>UGX 7,333 (principal 6,667 + interest 666)</td></tr>
+<tr><td>Last payment (day 30)</td><td>UGX 7,343 - clears the balance to exactly zero</td></tr>
+</tbody></table>
+<p>The printed schedule shows, for each day: <b>Due date, Principal, Interest, Total due, Amount paid, Reducing balance</b> and a <b>Signature</b> box for the client. The collector or cashier signs/stamps as each payment is taken. The tick-box "Pre-fill Amount Paid" on the schedule screen lets you print the amount due in the Amount Paid column (for a new loan) or the amounts actually paid (for a reprint).</p>
+<div class="box tip"><b>Tips</b>Weekly loans have 4 payments per month, one every 7 days. Monthly loans have one payment per month. Always give the client the printed schedule and keep the signed voucher in the client's file.</div>
+
+<h2 id="s8">8. Numbers, receipts, vouchers and reprinting</h2>
+<h3>Reference numbers <span class="new">NEW</span></h3>
+<p>The system gives every member, loan and savings account its own number: a letter, the year, and four digits that start again at 0001 each January. The letter tells you what the number is for, so it can never be mixed up when a client reads it out.</p>
+<table><thead><tr><th>Number</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Member number</td><td><code>M20260001</code></td><td>The first client registered in 2026.</td></tr>
+<tr><td>Loan number</td><td><code>L20260001</code></td><td>The first loan started in 2026.</td></tr>
+<tr><td>Savings account</td><td><code>S20260001</code></td><td>The first savings account opened in 2026. Older accounts such as <code>SAV-00001</code> keep their number.</td></tr>
+</tbody></table>
+<p>You can search for any of these numbers in the search box at the top.</p>
+<h3>Receipts and vouchers</h3>
+<table><thead><tr><th>Document</th><th>Number</th><th>Created</th><th>Where to reprint</th></tr></thead><tbody>
+<tr><td>Loan payment receipt</td><td>Typed from the receipt book (must be unique)</td><td>When a payment is recorded</td><td>Collector: My Collections. Supervisor/Admin: right-click loan, View / edit payments.</td></tr>
+<tr><td>Savings deposit receipt</td><td>Automatic, starts with <b>SR</b></td><td>When a deposit is recorded</td><td>Teller: My Till or Savings Statement. Collector: My Collections. Supervisor: Savings Statement.</td></tr>
+<tr><td>Savings withdrawal voucher</td><td>Automatic, starts with <b>WD</b></td><td>When a withdrawal is recorded</td><td>Teller: My Till or Savings Statement. Supervisor: Savings Statement.</td></tr>
+<tr><td>Savings account opening receipt</td><td>SB- followed by the account number</td><td>When a savings account is opened</td><td>Customers tab: right-click or long-press the client, Print account-opening receipt.</td></tr>
+<tr><td>Loan form fee receipt</td><td>LF- followed by the account number and a count</td><td>When the fee is recorded</td><td>Right-click the client, Loan form fee receipts.</td></tr>
+<tr><td>Loan voucher</td><td>Loan number</td><td>When a loan is created</td><td>Loans tab: printer button on the loan row.</td></tr>
+<tr><td>Repayment schedule</td><td>Loan number</td><td>Any time after the loan exists</td><td>Loans tab, right-click loan, View / print schedule.</td></tr>
+</tbody></table>
+<h3>Printing on a thermal printer</h3>
+<ul>
+ <li>After recording, a <b>Receipt paper</b> dropdown appears. Choose <b>Thermal 58 mm</b>, <b>Thermal 80 mm</b> or <b>A4</b> to match your printer. The choice is remembered on that device.</li>
+ <li>On Android with a Bluetooth printer, install the printer's app or <b>RawBT</b>, then print from Chrome and choose that printer.</li>
+ <li>On a computer with a USB thermal printer, install the printer driver and select it in the print window.</li>
+ <li>The repayment schedule is printed on <b>A4</b>.</li>
+</ul>
+<h3>Reprints</h3>
+<p>A reprint is an exact copy of the original and does not use a new number. Do <b>not</b> hand a reprint to a client as if it were a new payment, and never print a receipt for money that was not received.</p>
+
+<h2 id="s9">9. End-of-day checklists</h2>
+<h3>Teller</h3>
+<table><thead><tr><th style="width:48px"></th><th>Task</th></tr></thead><tbody>
+<tr><td>[ ]</td><td>All deposits and withdrawals recorded and receipts/vouchers given.</td></tr>
+<tr><td>[ ]</td><td>Opened <b>My Till</b> for today and read the "cash that should be in your till" figure.</td></tr>
+<tr><td>[ ]</td><td>Counted the cash - it matches the till figure (plus any opening float).</td></tr>
+<tr><td>[ ]</td><td>Signed vouchers filed. Any difference reported to the supervisor <b>today</b>.</td></tr>
+<tr><td>[ ]</td><td>Logged out.</td></tr>
+</tbody></table>
+<h3>Daily Collector</h3>
+<table><thead><tr><th style="width:48px"></th><th>Task</th></tr></thead><tbody>
+<tr><td>[ ]</td><td>Every collection recorded with the correct receipt number.</td></tr>
+<tr><td>[ ]</td><td>Opened <b>My Collections</b>: total and number of receipts match the receipt book.</td></tr>
+<tr><td>[ ]</td><td>Handed all cash and the receipt book to the supervisor.</td></tr>
+<tr><td>[ ]</td><td>Reported clients who did not pay and why.</td></tr>
+<tr><td>[ ]</td><td>Logged out.</td></tr>
+</tbody></table>
+<h3>Supervisor</h3>
+<table><thead><tr><th style="width:48px"></th><th>Task</th></tr></thead><tbody>
+<tr><td>[ ]</td><td>Reconciled every collector in <b>Daily Collections</b> (receipts and cash).</td></tr>
+<tr><td>[ ]</td><td>Checked tellers' tills and withdrawal vouchers.</td></tr>
+<tr><td>[ ]</td><td>Recorded the day's expenses.</td></tr>
+<tr><td>[ ]</td><td>Reviewed <b>Reminders</b> and followed up overdue clients.</td></tr>
+<tr><td>[ ]</td><td>Filed signed loan vouchers and schedules.</td></tr>
+<tr><td>[ ]</td><td>Reported all differences and problems to the admin.</td></tr>
+</tbody></table>
+
+<h2 id="s10">10. Common messages and what to do</h2>
+<table><thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr><td>"Receipt … is already used"</td><td>That receipt number was already entered for another payment.</td><td>Check the receipt book. Do not force it - find the correct unused number or ask a supervisor.</td></tr>
+<tr><td>"Server error"</td><td>The entry was not saved (usually no internet).</td><td>Check your connection, wait for the online badge, record it again, then confirm it appears in your list.</td></tr>
+<tr><td>"Still there? Logging out in …s"</td><td>Nobody has used the system for almost 4 minutes.</td><td>Tap anywhere or press <b>Stay signed in</b>.</td></tr>
+<tr><td>"Logged out after … without use"</td><td>The system logged you out because it was not used.</td><td>Log in again. Re-enter anything you had not saved yet.</td></tr>
+<tr><td>"Name or PIN is incorrect. … attempts left"</td><td>The PIN was wrong.</td><td>Type it carefully. After 5 wrong PINs your name is locked.</td></tr>
+<tr><td>"Too many wrong PINs for this name. Try again in …"</td><td>Your name is locked for a short time.</td><td>Wait the time shown. If you forgot your PIN, ask the admin instead of guessing.</td></tr>
+<tr><td>"This client has no savings account … No account means no loan"</td><td>The client has not opened a savings account.</td><td>A supervisor opens one: right-click the client, Open savings account, collect the book fee, then the client can deposit and apply.</td></tr>
+<tr><td>"Withdrawal … plus the withdrawal fee … is more than the savings available"</td><td>The amount plus the fee is more than the savings (held savings do not count).</td><td>Tell the client the amount they can withdraw, or ask them to deposit the difference first.</td></tr>
+<tr><td>"The minimum withdrawal is 10,000"</td><td>Withdrawals below UGX 10,000 are not allowed.</td><td>Explain the rule to the client.</td></tr>
+<tr><td>"… needs at least 20% of the loan … available in savings"</td><td>The client's available savings are too low for this loan (savings already held for another loan do not count).</td><td>Ask the client to deposit the amount shown, then create the loan.</td></tr>
+<tr><td>"Please tick the box to confirm…"</td><td>ID check is required for withdrawals.</td><td>Check the client against the photo and ID, then tick the box honestly.</td></tr>
+<tr><td>"This computer's date is earlier than the last recorded transaction"</td><td>The device date or time is wrong.</td><td>Correct the date and time in the device settings, then try again. Do not try to work around it.</td></tr>
+<tr><td>"Only the admin can …"</td><td>That action is limited to the admin (deleting, waiving penalties, writing off loans).</td><td>Report it to your supervisor or admin.</td></tr>
+<tr><td>Client has no photo</td><td>The tellers cannot verify them visually.</td><td>Take extra care with the ID and ask a supervisor to add a photo.</td></tr>
+<tr><td>Closed the browser by accident</td><td>Saved entries are safe; the form you were filling is lost, and you are logged out.</td><td>Log in again and re-enter the unsaved entry. Check your list first so you do not record it twice.</td></tr>
+</tbody></table>
+<h3>Forgot your PIN?</h3>
+<p>Ask the admin to reset it in Staff &amp; Roles. Never use another person's login while you wait.</p>
+
+<h2 id="s11">11. Income, interest and penalties - how they are treated</h2>
+<p>Everything below is company income. The admin sees it all in the <b>Company Income</b> tab.</p>
+<table><thead><tr><th>Item</th><th>What it is</th><th>When it counts as income</th><th>Where you see it</th></tr></thead><tbody>
+<tr><td><b>Loan interest</b></td><td>Interest charged on the loan (rate % x term).</td><td>When the client pays. Each payment is split between principal (the client's own money coming back) and interest (company income).</td><td>Company Income: "Loan interest", with client, savings account, loan number and receipt.</td></tr>
+<tr><td><b>Late penalty</b></td><td>Charged on every instalment (daily, weekly or monthly) not paid by its due date.</td><td>When the client pays it. Penalty owed but not yet paid is shown separately as "accrued, not yet collected".</td><td>Company Income: "Late penalty" lines, plus the table of penalties outstanding with a Details button for each loan.</td></tr>
+<tr><td><b>Loan insurance, appraisal fee</b></td><td>Deducted from the loan money when the loan is given.</td><td>When the loan is created.</td><td>Company Income, with the loan number.</td></tr>
+<tr><td><b>Loan form fee</b></td><td>Paid separately when the person applies.</td><td>When it is recorded.</td><td>Company Income, with the receipt number.</td></tr>
+<tr><td><b>Savings book fee</b></td><td>Paid when a savings account is opened.</td><td>When the account is opened.</td><td>Company Income, with the account number.</td></tr>
+<tr><td><b>Withdrawal fee</b></td><td>Taken from the client's savings on each withdrawal.</td><td>When the withdrawal is made.</td><td>Company Income, with the voucher number.</td></tr>
+<tr><td><b>Savings and loan principal</b></td><td>Client deposits and the loan principal.</td><td>Never income. Savings are money owed to clients; principal is money lent out.</td><td>Savings and Loans screens.</td></tr>
+</tbody></table>
+<h3>How the late penalty is worked out <span class="new">NEW</span></h3>
+<p>Every instalment of the schedule is checked. If it is not fully paid by its due date, the part not paid is charged the loan's penalty rate <b>once</b>. The penalty does not grow with the days. A payment first covers the instalment due <b>that day</b>, so a client who pays the day's instalment gets no penalty for that day; anything extra clears the oldest missed instalments. Missed instalments already had their one-time penalty, so paying them later adds nothing. Loans set to <b>No penalty</b> never get one.</p>
+<p><b>Example</b> - daily instalment 10,000, penalty 4%: the client misses day 1 (penalty 400), day 2 (another 400) and day 3 (another 400). Total penalty owed: <b>1,200</b> (4% of the 30,000 missed). On day 4 the client pays 10,000: it covers day 4, so there is no new penalty - the penalty stays 1,200 and the 30,000 missed is still owed. The penalty Details screen shows a running penalty balance and a penalty account (each penalty charged and paid). If the client paid 5,000 of an instalment on time, the penalty on that instalment is 4% of the 5,000 not paid = 200.</p>
+<p><b>The penalty is kept separate from the loan.</b> The <b>loan balance</b> is only principal and interest still unpaid; the <b>late penalty owed</b> is its own figure; <b>total owed = loan balance + penalty</b>. Payments clear the loan first, and anything paid beyond the loan balance pays the penalty, which is then recorded as income. Right-click the loan and choose <b>View penalty details</b> to see, instalment by instalment, how much was not paid on the due date and the penalty charged on it.</p>
+<h3>Where the penalty is shown</h3>
+<ul>
+ <li><b>Repayment schedule:</b> a red Late penalty column next to each instalment that was missed, with the penalty owed, the loan balance and the total owed today under the table.</li>
+ <li><b>Payment receipt:</b> how the payment was split (principal and interest, and late penalty paid), the late penalty still owed, the remaining loan balance and the total owed including penalty - as it stood on the day of the payment, so a reprint later shows the same figures.</li>
+ <li><b>Payment form:</b> the loan balance, the late penalty and the total due.</li>
+ <li><b>Client statement and CSV:</b> the penalty owed to date, any waiver (with who and why) and any re-schedule.</li>
+ <li><b>Dashboard and Loans tab:</b> the Penalty column per loan. <b>Company Income:</b> penalty collected (income) and penalty owed per client, savings account and loan, with rate, instalments late, days overdue, accrued, collected, waived and outstanding.</li>
+</ul>
+<h3>When a client has paid everything</h3>
+<ul>
+ <li>When principal, interest and any penalty are fully paid, the loan status becomes <b>Paid</b>. Nothing is deleted: the schedule, every payment and receipt, the penalties, any re-schedule or waiver stay on the loan and in the client statement.</li>
+ <li>The 20% savings held for that loan is released once the loan itself (principal and interest) is paid, and the client can withdraw it (subject to the withdrawal fee and minimum).</li>
+ <li>A paid loan improves the client's credit score and shows under Good Clients. Late payments stay visible in the history.</li>
+ <li>The interest and penalty from the loan stay in the Company Income report on the dates they were paid.</li>
+</ul>
+<h3>Reports and auditing</h3>
+<ul>
+ <li><b>Company Income (admin):</b> choose Today, This week, This month, Last month, This year, All time or your own dates. The summary shows each income type, total income, expenses and net income.</li>
+ <li><b>Download audit file (CSV)</b> opens in Excel: date, income type, client, phone, savings account, loan number, receipt or voucher, amount and who recorded it, followed by the summary and the penalties not yet collected.</li>
+ <li>Loan statements and savings statements can be printed or exported from the right-click menu.</li>
+</ul>
+
+<h2 id="s12">12. Activity log and notes for management</h2>
+<h3>Activity Log (admin only) <span class="new">NEW</span></h3>
+<p>The <b>Activity Log</b> tab records, on the server, every login (including <b>failed</b> attempts, with the name tried), every logout, and every change to clients, loans, payments, savings entries, expenses, staff accounts and settings - <b>who</b> did it, <b>when</b>, from which <b>device / IP</b>, and the record <b>before and after</b>. Deleted records are kept in full in the log, so a deleted payment can still be seen. Penalty waivers, write-offs, re-schedules, fee and settings changes are all included. PINs are never shown - only "PIN changed".</p>
+<ul>
+ <li>Filter by user, action and dates; press <b>Details</b> to see exactly what changed; download it as CSV.</li>
+ <li><b>Nobody can edit or delete log entries - not even the admin.</b> Staff cannot deny what they did, and mistakes can be traced and corrected properly.</li>
+</ul>
+<h3>Notes for management</h3>
+<p>Points the admin should decide and tell staff about:</p>
+<ul>
+ <li><b>Late penalty:</b> in Settings the admin chooses the default for new loans - <b>No penalty</b> or <b>Penalty on</b> - and the default rate (% of each missed installment, charged once). Admins and supervisors can choose differently for a single loan. The penalty is worked out on every missed instalment, not only after the final due date. The printed schedule shows the matching wording.</li>
+ <li><b>Client pays more than is owed:</b> the payment form shows the change. Only the amount owed is recorded on the loan; you then choose to give the change back or deposit it to the client's savings. The receipt shows the amount received, the amount applied to the loan and the change. Overpayments recorded earlier are listed on Company Income as <b>not income</b>.</li>
+ <li><b>Company Income search:</b> type a client name, phone, savings account, loan number or receipt to see only that client's income and penalties; the totals then cover only the results.</li>
+ <li><b>Version:</b> the version number is shown at the top of the screen (for example <b>v3.0</b>) and on the login screen. Tap it to see what changed. When reporting a problem, say which version you are using.</li>
+ <li><b>Company income:</b> the <b>Company Income</b> tab (admin only) lists every savings book fee, loan form fee (recorded separately), loan insurance, appraisal fee, late penalty collected and withdrawal fee with the date, the client and the loan or voucher number, with totals, quick buttons (Today, This week, This month, Last month, This year, All time), a custom From/To date range and a CSV download. Fee rates (UGX 20,000 savings book fee, 5% insurance, UGX 10,000 form fee, default appraisal fee, 20% savings held, UGX 1,000 withdrawal fee per 1,000,000 or part of it, UGX 10,000 minimum withdrawal) can be changed in Settings.</li>
+ <li><b>Supervisor view:</b> supervisors do not see company-level money totals on the dashboard or the total savings held.</li>
+ <li><b>Staff accounts:</b> create one account per person in Staff &amp; Roles. Use PINs of at least 4 digits and do not reuse them. Delete accounts when staff leave.</li>
+ <li><b>Security:</b> the system logs staff out after 4 minutes without use (change it in Settings) and locks a login name after 5 wrong PINs. Someone who knows a staff member's login name could keep that name locked on purpose; if that happens, rename the account in Staff &amp; Roles.</li>
+ <li><b>Backups:</b> download a backup regularly from Settings (Backup &amp; restore).</li>
+ <li><b>Deleting:</b> only admins can delete customers, loans, payments, savings entries, expenses and loan form fee records. Customers with savings must be cleared first.</li>
+ <li><b>Receipt books:</b> number them in advance and keep unused receipts locked up. Loan payment receipt numbers are typed in by staff, so spot-check them against the books.</li>
+ <li><b>Waivers and write-offs:</b> only the admin can waive a late penalty or record a bad loan. Waiving clears the penalty accrued so far (and can stop future penalties); the reason, date and name are recorded on the loan. Reinstating reverses a write-off.</li>
+</ul>
+<div class="box"><b>Training tip</b>Let each new staff member practise on a test client for one day before handling real money: record a deposit, a withdrawal or a loan payment, print and reprint the receipt, and read their end-of-day figures. Then delete the test records (admin only).</div>
+<footer>Loans &amp; Savings System · Staff Training Manual</footer>
+</main>
+</body></html>

@@ -1,17 +1,43 @@
-# Cloudflare Pages + D1 (online-only pilot)
+# Loans & Savings — Cloudflare Worker + D1
 
-1. Create the Cloudflare Pages project from this repository (main after merging PR), framework **None**, build command blank, output directory **.**.
-2. Cloudflare Pages > Settings > Bindings: add **D1 database** binding named **DB** to the existing D1 database `dbb4f79226-01d9-4b70-b811-99496a95ee01`. Set both Production and Preview as appropriate.
-3. Run `schema.sql` in D1 > Console (or `npx wrangler d1 execute venus-loans-db --remote --file=schema.sql`).
-4. Pages > Settings > Variables and Secrets: set encrypted secrets `ADMIN_PASSWORD` (strong unique password) and `SESSION_SECRET` (at least 32 random characters). Set for Production and Preview as appropriate. Never commit these.
-5. Redeploy after binding/secrets; test /api/session returns 401 before login, then sign in with the cloud password.
-6. Back up the original browser data using the app's JSON export **before** connecting a new device. After cloud login, if the D1 database is empty, choose **Import backup** and select the original exported `.json` file. The app displays customer and loan counts for confirmation. Import is blocked once cloud state exists. Do not upload backups to GitHub.
-7. Set custom domain `saving.venusdatasystems.com`.
+Same server and app as `venusystem/mahogany` (branch `claude/festive-faraday-bahjk5`, v3.3),
+including the subscription lock and the super admin page, plus the fixes listed below.
 
-## Important limitations
-This is a **single-admin, whole-document optimistic-concurrency pilot**, not a production financial ledger. Concurrent edits return 409 rather than silently overwrite; the affected user must reload, and any uncommitted changes may need re-entry. Writes are not independently atomic at the business transaction level; no server-side role permissions or per-transaction accounting rules. Deploy only with test data until normalized tables, server-side validation, proper user identities, rate limiting, and immutable financial transaction journal are implemented. Cloudflare Pages Functions require a Functions-compatible deployment (Git integration or Wrangler). Existing in-app PIN is **not** server authentication.
+| Path | What it is |
+|---|---|
+| `public/` | The app (`index.html`), super admin page (`super.html`), staff manual, PWA files |
+| `src/index.js` | Worker entry: `/api/*` to the API, everything else from `public/` |
+| `src/api.js` | Server: logins, every save, live sync, activity log, subscription |
+| `wrangler.toml` | Worker `loans-saving`, D1 `venus-loans-db` bound as `DB` |
 
-Cloud D1 is the authority. No automatic localStorage loading or background syncing is enabled. Browser JSON export remains available for backup.
+## Deploy
+This replaces the old Cloudflare **Pages** pilot (`functions/api/[[path]].js`). It is now a **Worker**.
 
-## Deployment status
-Code only. A successful Cloudflare deployment, D1 binding, secrets, schema execution, authentication, and real multi-device tests have NOT been verified. Do not use for real financial transactions until these checks and production security hardening are completed.
+1. Workers & Pages → Create → Worker → connect Git: repository `venusystem/loans-saving`,
+   branch `main`, build command empty, deploy command `npx wrangler deploy`.
+2. Settings → Variables and Secrets → add secret **`SUPER_ADMIN_PASSWORD`** (the supplier's password for `/super`).
+3. Check `https://<worker>/api/info` returns JSON like `{"hasPin":false,...}`.
+4. Settings → Domains & Routes → Custom domain `saving.venusdatasystems.com`
+   (first remove the domain from the old Pages project, and any hand-made DNS record for it).
+5. Tables are created automatically on the first request (`schema.sql` is for reference).
+
+## Moving existing data in
+The old pilot stored everything in table `app_state`; the new server does not read it.
+On the old app: **Settings → Download backup** (.json). On the new site: create the admin PIN,
+log in as `Admin`, **Settings → Restore**, choose the file. Restore replaces everything.
+
+## Subscription
+- The first request starts a 30-day subscription. When it lapses, all staff logins and saves are refused
+  with a "contact Venus Data Systems" lock screen. Data is kept, never auto-deleted.
+- Renew, lock or unlock at `https://<domain>/super` with `SUPER_ADMIN_PASSWORD`.
+- Kept in its own table, so restoring a backup cannot change it.
+
+## Changes on top of mahogany v3.3
+- **Late penalty could be wiped by the payment date.** A payment dated on or before an installment's due date
+  counts as paying it on time, so its penalty disappears. In v3.3 any staff member could pick the date, and the
+  server accepted any date. Now: only the admin can date a payment before today (and must confirm the penalty
+  amount that will be removed); everyone else's payments are dated today by the server; only the admin can
+  change a recorded payment's date or amount; future dates are refused; each payment records the day it was
+  entered and by whom, and the payment list marks back-dated entries.
+- **Tellers can register new clients and open savings accounts** (Savings tab → "+ New client & account",
+  or right-click a client without an account). Tellers still cannot change an existing client's details.
